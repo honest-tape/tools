@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Honest Tape 工具</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root { --bg:#f3f5f7; --panel:#fff; --ink:#15202b; --ink-2:#4a5866; --rule:#d9dfe5; --accent:#1f5fbf; --tape:#15202b; --tape-ink:#e9eef3; }
+@media (prefers-color-scheme: dark) { :root { --bg:#0f151b; --panel:#161e26; --ink:#e6ebf0; --ink-2:#aab5c0; --rule:#2a3540; --accent:#6ea2ef; --tape:#070b0f; --tape-ink:#d6dee6; color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Noto Sans HK","PingFang HK","Microsoft JhengHei",sans-serif; line-height:1.65; }
+.tape { background:var(--tape); color:var(--tape-ink); font:12px "JetBrains Mono",monospace; letter-spacing:.04em; padding:8px max(16px, env(safe-area-inset-left,0px)); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+main { max-width:860px; margin:0 auto; padding:32px max(16px, env(safe-area-inset-right,0px)) 56px max(16px, env(safe-area-inset-left,0px)); display:grid; gap:20px; }
+h1 { font-weight:900; font-size:clamp(30px,5vw,44px); line-height:1.1; margin:0; }
+p { margin:0; color:var(--ink-2); max-width:62ch; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+a.card { display:grid; gap:6px; background:var(--panel); border:1px solid var(--rule); border-radius:10px; padding:18px; color:inherit; text-decoration:none; }
+a.card:hover, a.card:focus-visible { border-color:var(--accent); outline:none; }
+a.card b { font-size:17px; } a.card span { color:var(--ink-2); font-size:14px; }
+footer { font-size:12.5px; color:var(--ink-2); }
+footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="tape">HONEST TAPE · 工具 · 結果點都照講 · 教育用途，唔構成投資建議</div>
+<main>
+  <h1>Honest Tape 工具</h1>
+  <p>配合 YouTube 頻道「技術性擊倒」嘅免費工具。全部喺你嘅瀏覽器計，唔收集任何資料。</p>
+  <div class="cards">
+    <a class="card" href="sim100/"><b>100 單模擬器</b><span>一個冇 edge 嘅策略跑 100 單，可以差幾遠？亦可以檢查你自己嘅回測有幾可信。</span></a>
+    <a class="card" href="patterns/hammer.html"><b>形態資料庫（試玩：錘頭）</b><span>教科書講法 vs 1987–2012 年數據，四個市場同 27 個形態排名。</span></a>
+  </div>
+  <footer>方法：<a href="https://github.com/honest-tape/methodology">github.com/honest-tape/methodology</a>　·　原始碼：<a href="https://github.com/honest-tape/tools">github.com/honest-tape/tools</a></footer>
+</main>
+</body>
+</html>
