@@ -1,6 +1,6 @@
 # Honest Tape 工具
 
-配合 YouTube 頻道「技術性擊倒」嘅免費網頁工具，用 GitHub Pages 發佈。全部係靜態網頁，喺瀏覽器計，唔使伺服器。
+配合 YouTube 頻道 Honest Tape 嘅免費網頁工具，用 GitHub Pages 發佈。全部係靜態網頁，喺瀏覽器計，唔使伺服器。
 
 | 工具 | 位置 |
 | --- | --- |
