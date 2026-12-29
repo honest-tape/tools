@@ -1,12 +1,17 @@
-# Honest Tape 工具
+# Honest Tape — Free Interactive Tools
 
-配合 YouTube 頻道 Honest Tape 嘅免費網頁工具，用 GitHub Pages 發佈。全部係靜態網頁，喺瀏覽器計，唔使伺服器。
+Static browser-based tools accompanying the [Honest Tape](https://www.youtube.com/@HonestTape) YouTube channel, hosted on GitHub Pages at **[honest-tape.github.io/tools](https://honest-tape.github.io/tools/)**. Everything runs client-side in your browser — no backend, no tracking, no data collected.
 
-| 工具 | 位置 |
-| --- | --- |
-| 100 單模擬器：冇 edge 嘅策略跑 100 單可以差幾遠；檢查自己回測有幾可信 | [`sim100/`](sim100/) |
-| 形態資料庫（試玩：錘頭）：教科書講法 vs 1987–2012 年數據 | [`patterns/hammer.html`](patterns/hammer.html) |
+| Tool | Path | Description |
+| :--- | :--- | :--- |
+| **100-Trade Luck Simulator** | [`sim100/`](sim100/) | See how wildly a zero-edge strategy can swing over 100 trades — or stress-test your own backtest for luck & multiple testing |
+| **Pattern Record Card: Hammer (Preview)** | [`patterns/hammer.html`](patterns/hammer.html) | Textbook claim vs. 1987–2012 historical data across 4 markets and 27 chart patterns |
 
-方法說明：[honest-tape/methodology](https://github.com/honest-tape/methodology)。
+## Related Links
+- **YouTube Channel:** [@HonestTape](https://www.youtube.com/@HonestTape)
+- **Methodology & Audit Ledger:** [honest-tape/methodology](https://github.com/honest-tape/methodology)
 
-教育用途，唔構成投資建議。程式碼以 MIT 授權。
+## Disclaimer & License
+For education only. Not investment advice. Backtests do not guarantee future results.  
+We never DM you, run investment groups, or take money to trade for you.  
+Code is licensed under the [MIT License](LICENSE).

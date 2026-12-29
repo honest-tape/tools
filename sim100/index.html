@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="zh-HK">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>100 單模擬器</title>
+<title>100-Trade Luck Simulator — Honest Tape</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
 /* Layout: a tape-style header strip, controls on the left, readout + two charts on the right; stacks to one column on phones. */
 :root {
   --bg: #f3f5f7;
   --panel: #ffffff;
-  --ink: #15202b;
+  --ink: #0b0f1a;
   --ink-2: #4a5866;
-  --ink-3: #7b8794;
+  --ink-3: #6c7986;
   --rule: #d9dfe5;
   --grid: #e8ecf0;
   --accent: #1f5fbf;
@@ -22,42 +22,46 @@
   --path: rgba(74, 88, 102, .10);
   --good: #23824f;
   --bad: #b8433a;
-  --tape: #15202b;
-  --tape-ink: #e9eef3;
-  --f-display: "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif;
-  --f-body: "Noto Sans HK", "PingFang HK", "Microsoft JhengHei", sans-serif;
+  --tape: #0b0f1a;
+  --tape-ink: #f2f2ee;
+  --brand: #ffd60a;
+  --f-display: "Inter", system-ui, -apple-system, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f151b; --panel: #161e26; --ink: #e6ebf0; --ink-2: #aab5c0; --ink-3: #7d8994;
-    --rule: #2a3540; --grid: #222c36; --accent: #6ea2ef; --accent-soft: rgba(110, 162, 239, .18);
-    --path: rgba(170, 181, 192, .09); --good: #5cc28a; --bad: #e07a70; --tape: #070b0f; --tape-ink: #d6dee6;
+    --bg: #0b0f1a; --panel: #131a29; --ink: #f2f2ee; --ink-2: #aab5c0; --ink-3: #7d8994;
+    --rule: #263147; --grid: #1e283b; --accent: #6ea2ef; --accent-soft: rgba(110, 162, 239, .18);
+    --path: rgba(170, 181, 192, .09); --good: #5cc28a; --bad: #e07a70; --tape: #060911; --tape-ink: #d6dee6;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0f151b; --panel: #161e26; --ink: #e6ebf0; --ink-2: #aab5c0; --ink-3: #7d8994;
-  --rule: #2a3540; --grid: #222c36; --accent: #6ea2ef; --accent-soft: rgba(110, 162, 239, .18);
-  --path: rgba(170, 181, 192, .09); --good: #5cc28a; --bad: #e07a70; --tape: #070b0f; --tape-ink: #d6dee6;
+  --bg: #0b0f1a; --panel: #131a29; --ink: #f2f2ee; --ink-2: #aab5c0; --ink-3: #7d8994;
+  --rule: #263147; --grid: #1e283b; --accent: #6ea2ef; --accent-soft: rgba(110, 162, 239, .18);
+  --path: rgba(170, 181, 192, .09); --good: #5cc28a; --bad: #e07a70; --tape: #060911; --tape-ink: #d6dee6;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.6; }
 .tape { background: var(--tape); color: var(--tape-ink); font-family: var(--f-mono); font-size: 12px; letter-spacing: .04em;
-  padding-block: 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  padding-block: 9px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 10px; }
+.dot { width: 8px; height: 8px; border-radius: 2px; background: var(--brand); flex: none; }
 .wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 48px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-header h1 { font-family: var(--f-display); font-weight: 900; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.15; margin: 0; text-wrap: balance; }
-header p { margin: 8px 0 0; color: var(--ink-2); max-width: 62ch; }
+.crumb { font-size: 13px; color: var(--ink-3); margin-bottom: 10px; }
+.crumb a { color: var(--accent); text-decoration: none; }
+header h1 { font-family: var(--f-display); font-weight: 800; font-size: clamp(28px, 4.4vw, 42px); line-height: 1.12; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+header p { margin: 8px 0 0; color: var(--ink-2); max-width: 64ch; }
 .grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px; margin-top: 24px; align-items: start; }
 @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 .panel { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 20px; }
 .controls { display: grid; gap: 16px; }
 .mode { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg); border: 1px solid var(--rule); border-radius: 8px; padding: 4px; }
-.mode button { font: inherit; font-size: 13.5px; border: 0; border-radius: 6px; padding: 7px 6px; background: transparent; color: var(--ink-2); cursor: pointer; }
+.mode button { font: inherit; font-size: 13px; border: 0; border-radius: 6px; padding: 7px 6px; background: transparent; color: var(--ink-2); cursor: pointer; }
 .mode button[aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
 .field { display: grid; gap: 4px; }
 .field label { font-size: 13px; font-weight: 500; color: var(--ink-2); display: flex; justify-content: space-between; gap: 8px; }
@@ -67,13 +71,13 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 input[type="number"] { font: inherit; font-family: var(--f-mono); width: 100%; padding: 7px 9px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }
 input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .presets { display: flex; flex-wrap: wrap; gap: 6px; }
-.presets button, .btn { font: inherit; font-size: 13px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.presets button, .btn { font: inherit; font-size: 12.5px; border: 1px solid var(--rule); background: var(--panel); color: var(--ink); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
 .presets button:hover, .btn:hover { border-color: var(--accent); }
-.section-label { font-size: 12px; letter-spacing: .08em; color: var(--ink-3); font-weight: 700; }
+.section-label { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); font-weight: 700; }
 .results { display: grid; gap: 20px; min-width: 0; }
 .verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 16px; }
 .verdict .ev { font-family: var(--f-mono); font-size: clamp(28px, 4vw, 38px); font-weight: 600; line-height: 1; }
-.chip { font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; }
+.chip { font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; border: 1px solid currentColor; }
 .chip.zero { color: var(--ink-2); } .chip.pos { color: var(--good); } .chip.neg { color: var(--bad); }
 .verdict p { margin: 0; flex-basis: 100%; color: var(--ink-2); }
 .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -93,69 +97,69 @@ canvas { display: block; width: 100%; height: 280px; }
 .check .answer { font-size: 15px; }
 .check .answer b { font-family: var(--f-mono); }
 .note { font-size: 13px; color: var(--ink-2); }
-footer { margin-top: 32px; font-size: 12.5px; color: var(--ink-3); max-width: 80ch; }
+footer { margin-top: 32px; font-size: 12.5px; color: var(--ink-3); max-width: 80ch; border-top: 1px solid var(--rule); padding-top: 14px; }
 footer p { margin: 4px 0; }
+footer a { color: var(--accent); text-decoration: none; }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
-
-<style>body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
-<div class="tape" aria-hidden="true">HONEST TAPE · 100 單模擬器 · 勝率 40% · 贏 1.5R · 輸 1R · 期望值 0.00R · 100 單之後賺錢機會 ≈ 47% · 唔構成投資建議</div>
+<div class="tape" aria-hidden="true"><span class="dot"></span><span>HONEST TAPE · 100-TRADE LUCK SIMULATOR · 40% WIN RATE · +1.5R / −1.0R · EV = 0.00R · 47% STILL PROFIT BY LUCK · NOT INVESTMENT ADVICE</span></div>
 
 <div class="wrap">
+  <div class="crumb"><a href="../">← Honest Tape Tools</a></div>
   <header>
-    <h1>100 單，夠唔夠證明一個策略有用？</h1>
-    <p>輸入勝率同盈虧比，電腦會將同一個策略跑一萬次，睇吓結果可以差幾遠。</p>
-    <p>R 係每單願意蝕嘅金額，贏 1.5R 即係賺返 1.5 倍風險。</p>
+    <h1>Is 100 Trades Enough to Prove an Edge?</h1>
+    <p>Pick a win rate, reward-to-risk ratio, and costs. Your browser runs 10,000 simulated histories to show how wildly luck alone can swing the equity curve.</p>
+    <p><strong>R</strong> is the amount risked per trade: a +1.5R win earns 1.5× your stop distance.</p>
   </header>
 
   <div class="grid">
-    <aside class="panel controls" aria-label="設定">
-      <div class="mode" role="group" aria-label="模式">
-        <button id="mode-sim" type="button" aria-pressed="true">模擬一個策略</button>
-        <button id="mode-check" type="button" aria-pressed="false">我嘅回測可信嗎？</button>
+    <aside class="panel controls" aria-label="Simulation settings">
+      <div class="mode" role="group" aria-label="Mode">
+        <button id="mode-sim" type="button" aria-pressed="true">Simulate a Strategy</button>
+        <button id="mode-check" type="button" aria-pressed="false">Is My Backtest Real?</button>
       </div>
 
-      <div class="section-label" id="preset-label">例子</div>
+      <div class="section-label" id="preset-label">Presets</div>
       <div class="presets" id="presets">
-        <button type="button" data-p="0.40,1.5,1,100,0">冇 edge（方法片例子）</button>
-        <button type="button" data-p="0.44,1.5,1,100,0">每單 +0.1R</button>
-        <button type="button" data-p="0.70,0.4,1,100,0">勝率 70%、賺少蝕多</button>
-        <button type="button" data-p="0.44,1.5,1,100,0.1">+0.1R 但每單成本 0.1R</button>
+        <button type="button" data-p="0.40,1.5,1,100,0">Zero edge (EP00 example)</button>
+        <button type="button" data-p="0.44,1.5,1,100,0">+0.10R per trade</button>
+        <button type="button" data-p="0.70,0.4,1,100,0">70% win rate, small wins</button>
+        <button type="button" data-p="0.44,1.5,1,100,0.1">+0.10R erased by 0.10R cost</button>
       </div>
 
       <div class="field">
-        <label for="win">勝率 <span id="win-v"></span></label>
+        <label for="win">Win rate <span id="win-v"></span></label>
         <input id="win" type="range" min="5" max="95" step="1" value="40">
       </div>
       <div class="field">
-        <label for="rw">平均每次贏 <span id="rw-v"></span></label>
+        <label for="rw">Average win <span id="rw-v"></span></label>
         <input id="rw" type="range" min="0.1" max="5" step="0.1" value="1.5">
       </div>
       <div class="field">
-        <label for="rl">平均每次輸 <span id="rl-v"></span></label>
+        <label for="rl">Average loss <span id="rl-v"></span></label>
         <input id="rl" type="range" min="0.1" max="3" step="0.1" value="1">
       </div>
       <div class="field">
-        <label for="n">交易單數 <span id="n-v"></span></label>
+        <label for="n">Number of trades <span id="n-v"></span></label>
         <input id="n" type="range" min="20" max="1000" step="10" value="100">
       </div>
       <div class="field">
-        <label for="cost">每單成本（佣金 + 滑價） <span id="cost-v"></span></label>
+        <label for="cost">Cost per trade (fees + slippage) <span id="cost-v"></span></label>
         <input id="cost" type="range" min="0" max="0.5" step="0.01" value="0">
-        <div class="hint">用 R 計。例如止蝕 50 點、來回成本 5 點，即係 0.1R。</div>
+        <div class="hint">Measured in R. E.g., a 50-point stop with 5 points round-trip cost equals 0.10R.</div>
       </div>
 
       <div class="field" id="tries-field" hidden>
-        <label for="tries">揀呢個策略之前，你總共試過幾多個？ <span id="tries-v"></span></label>
+        <label for="tries">Total variations tested before picking this one <span id="tries-v"></span></label>
         <input id="tries" type="range" min="1" max="200" step="1" value="1">
-        <div class="hint">包括改參數、改時間框架、改市場。每改一次都算一個。</div>
+        <div class="hint">Count every parameter tweak, timeframe switch, and market tested.</div>
       </div>
 
       <div class="row">
-        <button class="btn" id="reroll" type="button">重新抽一萬次</button>
+        <button class="btn" id="reroll" type="button">Reroll 10,000 runs</button>
       </div>
     </aside>
 
@@ -169,7 +173,7 @@ footer p { margin: 4px 0; }
       </section>
 
       <section class="panel check" id="check-panel" hidden aria-live="polite">
-        <div class="section-label">你嘅回測可信嗎？</div>
+        <div class="section-label">Could Your Backtest Be Pure Luck?</div>
         <div class="answer" id="check-answer"></div>
         <div class="note" id="check-note"></div>
       </section>
@@ -177,25 +181,25 @@ footer p { margin: 4px 0; }
       <section class="stats" id="stats"></section>
 
       <section class="panel chart">
-        <h2 id="paths-title">一萬次入面抽 80 條資金曲線</h2>
-        <p class="sub" id="paths-sub">藍色係中位數，淺藍色帶係中間 90% 嘅結果。</p>
-        <div class="canvas-box"><canvas id="paths" role="img" aria-label="資金曲線"></canvas><div class="tip" id="tip-paths" hidden></div></div>
-        <div class="legend"><span><i style="background:var(--accent)"></i>中位數</span><span><i style="background:var(--accent-soft)"></i>中間 90%</span><span><i style="background:var(--path)"></i>個別一次</span></div>
+        <h2 id="paths-title">80 Sample Equity Curves (Out of 10,000 Runs)</h2>
+        <p class="sub" id="paths-sub">Blue line is the median; shaded band shows the middle 90% of outcomes.</p>
+        <div class="canvas-box"><canvas id="paths" role="img" aria-label="Equity curves"></canvas><div class="tip" id="tip-paths" hidden></div></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Median</span><span><i style="background:var(--accent-soft)"></i>Middle 90%</span><span><i style="background:var(--path)"></i>Individual run</span></div>
       </section>
 
       <section class="panel chart">
-        <h2 id="hist-title">最後總盈虧嘅分佈</h2>
+        <h2 id="hist-title">Distribution of Final Total Return</h2>
         <p class="sub" id="hist-sub"></p>
-        <div class="canvas-box"><canvas id="hist" role="img" aria-label="總盈虧分佈"></canvas><div class="tip" id="tip-hist" hidden></div></div>
-        <div class="legend"><span><i style="background:var(--accent)"></i>賺錢</span><span><i style="background:var(--ink-3)"></i>蝕錢</span></div>
+        <div class="canvas-box"><canvas id="hist" role="img" aria-label="Return distribution"></canvas><div class="tip" id="tip-hist" hidden></div></div>
+        <div class="legend"><span><i style="background:var(--accent)"></i>Profitable</span><span><i style="background:var(--ink-3)"></i>Unprofitable</span></div>
       </section>
     </main>
   </div>
 
   <footer>
-    <p>教育工具：只示範隨機結果可以差幾遠，唔會話你知任何策略有冇用，亦唔構成投資建議。</p>
-    <p>假設每單結果獨立，只有「贏 / 輸」兩種，冇計連輸、市況改變同執行問題；真實交易嘅波動通常更大。</p>
-    <p>Honest Tape · 試玩版</p>
+    <p>Educational tool only: demonstrates random sample variance and does not evaluate any live strategy or constitute investment advice.</p>
+    <p>Assumes independent Bernoulli trades with fixed win/loss sizes — real markets exhibit streaks, regime shifts, and execution slippage that widen variance further.</p>
+    <p><a href="https://www.youtube.com/@HonestTape">Honest Tape</a> · <a href="https://github.com/honest-tape/methodology">Methodology</a> · MIT License</p>
   </footer>
 </div>
 
@@ -233,7 +237,6 @@ footer p { margin: 4px 0; }
       totals[i] = eq; dd[i] = mdd;
       if (keep) drawn.push(keep);
     }
-    // per-step 5/50/95 percentiles from the first BAND_SIMS paths
     const q5 = new Float32Array(n + 1), q50 = new Float32Array(n + 1), q95 = new Float32Array(n + 1);
     const col = new Float32Array(BAND_SIMS);
     for (let k = 0; k < n; k++) {
@@ -254,7 +257,6 @@ footer p { margin: 4px 0; }
     return { mu, sd };
   }
 
-  // ---- charts -----------------------------------------------------------------------------
   function setupCanvas(cv) {
     const r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
     cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
@@ -282,14 +284,11 @@ footer p { margin: 4px 0; }
     ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
     for (const t of niceTicks(lo, hi, 5)) { ctx.beginPath(); ctx.moveTo(L, Y(t)); ctx.lineTo(W - R, Y(t)); ctx.stroke(); ctx.fillText(fmtR(t, 0).replace('+0R', '0R').replace('−0R', '0R'), L - 6, Y(t)); }
     ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-    for (const t of niceTicks(0, n, 5)) ctx.fillText(t + ' 單', X(t), H - B + 8);
-    // band
+    for (const t of niceTicks(0, n, 5)) ctx.fillText(String(t), X(t), H - B + 8);
     ctx.beginPath(); for (let k = 0; k <= n; k++) ctx.lineTo(X(k), Y(s.q95[k])); for (let k = n; k >= 0; k--) ctx.lineTo(X(k), Y(s.q5[k])); ctx.closePath();
     ctx.fillStyle = css('--accent-soft'); ctx.fill();
-    // paths
     ctx.strokeStyle = css('--path'); ctx.lineWidth = 1;
     for (const d of s.drawn) { ctx.beginPath(); for (let k = 0; k <= n; k++) ctx.lineTo(X(k), Y(d[k])); ctx.stroke(); }
-    // zero + median
     ctx.strokeStyle = css('--ink-2'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(L, Y(0)); ctx.lineTo(W - R, Y(0)); ctx.stroke();
     ctx.strokeStyle = css('--accent'); ctx.lineWidth = 2.5; ctx.beginPath(); for (let k = 0; k <= n; k++) ctx.lineTo(X(k), Y(s.q50[k])); ctx.stroke();
     last.pathsGeom = { X, Y, L, R, W, n };
@@ -300,7 +299,6 @@ footer p { margin: 4px 0; }
     const L = 52, R = 16, T = 12, B = 30;
     let lo = Infinity, hi = -Infinity; for (const v of t) { if (v < lo) lo = v; if (v > hi) hi = v; }
     if (hi - lo < 1) { lo -= 1; hi += 1; }
-    // totals sit on a lattice with step (win + loss); bin on whole multiples of it so no bin is empty by construction
     const step = last.inp.w + last.inp.l, k = Math.max(1, Math.ceil((hi - lo) / (44 * step)));
     const bw = step * k; lo -= bw / 2; const bins = Math.max(1, Math.ceil((hi - lo) / bw)); hi = lo + bins * bw;
     const cnt = new Array(bins).fill(0);
@@ -336,80 +334,78 @@ footer p { margin: 4px 0; }
   hover($('paths'), $('tip-paths'), x => {
     const g = last.pathsGeom; if (!g || x < g.L || x > g.W - g.R) return null;
     const k = Math.round((x - g.L) / (g.W - g.L - g.R) * g.n), s = last.sim;
-    return `第 ${k} 單：中位數 ${fmtR(s.q50[k])}，90% 範圍 ${fmtR(s.q5[k])} 至 ${fmtR(s.q95[k])}`;
+    return `Trade ${k}: median ${fmtR(s.q50[k])}, 90% band ${fmtR(s.q5[k])} to ${fmtR(s.q95[k])}`;
   });
   hover($('hist'), $('tip-hist'), x => {
     const g = last.histGeom; if (!g || x < g.L || x > g.W - g.R) return null;
     const b = Math.min(g.bins - 1, Math.floor((x - g.L) / (g.W - g.L - g.R) * g.bins));
     const a = g.lo + b * g.bw;
-    return `${fmtR(a)} 至 ${fmtR(a + g.bw)}：${(g.cnt[b] / SIMS * 100).toFixed(1)}%`;
+    return `${fmtR(a)} to ${fmtR(a + g.bw)}: ${(g.cnt[b] / SIMS * 100).toFixed(1)}%`;
   });
 
-  // ---- render -----------------------------------------------------------------------------
   function render() {
     const inp = readInputs();
     $('win-v').textContent = Math.round(inp.p * 100) + '%';
     $('rw-v').textContent = inp.w.toFixed(1) + 'R';
     $('rl-v').textContent = inp.l.toFixed(1) + 'R';
-    $('n-v').textContent = inp.n + ' 單';
+    $('n-v').textContent = inp.n + ' trades';
     $('cost-v').textContent = inp.c.toFixed(2) + 'R';
-    $('tries-v').textContent = inp.tries + ' 個';
+    $('tries-v').textContent = inp.tries + (inp.tries === 1 ? ' test' : ' tests');
 
     const { mu, sd } = edgeStats(inp.p, inp.w, inp.l, inp.c);
     const sim = simulate(inp.p, inp.w, inp.l, inp.n, inp.c, seed);
     last = { inp, sim, mu, sd };
 
     const eps = 0.005;
-    $('ev').textContent = '每單 ' + fmtR(mu, 2);
+    $('ev').textContent = fmtR(mu, 2) + ' / trade';
     const chip = $('chip');
     chip.className = 'chip ' + (mu > eps ? 'pos' : mu < -eps ? 'neg' : 'zero');
-    chip.textContent = mu > eps ? '有 edge' : mu < -eps ? '負 edge' : '冇 edge';
+    chip.textContent = mu > eps ? 'Positive edge' : mu < -eps ? 'Negative edge' : 'Zero edge';
     const need = mu > eps ? Math.ceil((2 * sd / mu) ** 2) : null;
     let vt;
     if (mode === 'sim') {
       vt = mu > eps
-        ? `呢個係理論值。實際上平均要大約 ${need.toLocaleString('en-US')} 單，先可以喺回測入面睇到佢（t 值去到 2）。你而家設定 ${inp.n} 單。`
+        ? `Theoretical expectation. On average, it takes roughly ${need.toLocaleString('en-US')} trades to detect this edge at t = 2.0. You are simulating ${inp.n} trades.`
         : mu < -eps
-        ? `長遠每單平均蝕 ${fmtR(-mu, 2).slice(1)}。但跑 ${inp.n} 單，仍然有 ${pct(sim.prof)} 機會係賺錢，好容易令人以為個策略有用。`
-        : `呢個策略長遠唔賺唔蝕。但跑 ${inp.n} 單，有 ${pct(sim.prof)} 機會係賺錢，${pct(sim.ge10)} 機會賺 10R 以上。`;
+        ? `Loses ${fmtR(-mu, 2).slice(1)} per trade in the long run — yet over ${inp.n} trades, ${pct(sim.prof)} of runs still finish profitable, making it easy to fool yourself.`
+        : `Zero expected return in the long run — yet over ${inp.n} trades, ${pct(sim.prof)} finish profitable and ${pct(sim.ge10)} gain +10R or more.`;
     } else {
-      vt = `你輸入嘅回測結果：${inp.n} 單，勝率 ${Math.round(inp.p * 100)}%，每單平均 ${fmtR(mu, 2)}。下面計吓，如果個策略其實冇 edge，出到咁好嘅結果有幾容易。`;
+      vt = `Your input: ${inp.n} trades, ${Math.round(inp.p * 100)}% win rate, ${fmtR(mu, 2)} average per trade. Below is how easily pure luck could match or beat this result.`;
     }
     $('verdict-text').textContent = vt;
 
     const stats = mode === 'sim' ? [
-      ['key', pct(sim.prof), `${inp.n} 單之後賺錢嘅機會`],
-      ['', `${fmtR(sim.lo, 0)} 至 ${fmtR(sim.hi, 0)}`, '中間 90% 嘅總盈虧'],
-      ['', pct(sim.ge10), '賺 10R 以上嘅機會'],
-      ['', '−' + sim.dd95.toFixed(0) + 'R', '最差 5% 情況嘅最大回撤']
+      ['key', pct(sim.prof), `Profitable after ${inp.n} trades`],
+      ['', `${fmtR(sim.lo, 0)} to ${fmtR(sim.hi, 0)}`, 'Middle 90% total return'],
+      ['', pct(sim.ge10), 'Gain +10R or more'],
+      ['', '−' + sim.dd95.toFixed(0) + 'R', '95th-percentile max drawdown']
     ] : [
-      ['key', fmtR(mu * inp.n, 0), '你回測嘅總盈虧'],
-      ['', (mu / (sd / Math.sqrt(inp.n))).toFixed(2), 't 值（大約 2 先算顯著）'],
-      ['', need ? need.toLocaleString('en-US') + ' 單' : '—', '要幾多單先睇得出呢個 edge'],
-      ['', '−' + sim.ddMed.toFixed(0) + 'R', '一般會見到嘅最大回撤']
+      ['key', fmtR(mu * inp.n, 0), 'Backtest total return'],
+      ['', (mu / (sd / Math.sqrt(inp.n))).toFixed(2), 't-stat (~2.0+ typical bar)'],
+      ['', need ? need.toLocaleString('en-US') : '—', 'Trades needed for t = 2.0'],
+      ['', '−' + sim.ddMed.toFixed(0) + 'R', 'Median max drawdown']
     ];
     $('stats').innerHTML = stats.map(([c, v, k]) => `<div class="stat ${c}"><div class="v">${v}</div><div class="k">${k}</div></div>`).join('');
 
     if (mode === 'check') {
-      // null: same payoffs, win rate set so the edge is exactly zero after costs
       const p0 = Math.min(.999, Math.max(.001, (inp.l + inp.c) / (inp.w + inp.l)));
       const nullSim = simulate(p0, inp.w, inp.l, inp.n, inp.c, seed + 1);
       const obs = mu * inp.n;
       let ge = 0; for (const v of nullSim.totals) if (v >= obs - 1e-9) ge++;
       const pOne = ge / SIMS, pAny = 1 - (1 - pOne) ** inp.tries;
-      const show = v => (v < 0.001 ? '少過 0.1%' : (v * 100).toFixed(v < .1 ? 1 : 0) + '%');
+      const show = v => (v < 0.001 ? '<0.1%' : (v * 100).toFixed(v < .1 ? 1 : 0) + '%');
       $('check-answer').innerHTML = mu <= eps
-        ? `你嘅回測扣成本後每單平均 <b>${fmtR(mu, 2)}</b>，本身已經冇賺錢，唔使再驗證運氣。`
-        : `如果個策略其實冇 edge，淨靠運氣跑 ${inp.n} 單出到咁好或者更好，機會大約 <b>${show(pOne)}</b>。` +
-          (inp.tries > 1 ? `<br>你試過 ${inp.tries} 個策略先揀呢個，即係「最少一個咁好」嘅機會大約 <b>${show(pAny)}</b>。` : '');
+        ? `After costs, your backtest averages <b>${fmtR(mu, 2)}</b> per trade — already non-positive, no luck check needed.`
+        : `With zero true edge, pure luck matches or beats this over ${inp.n} trades about <b>${show(pOne)}</b> of the time.` +
+          (inp.tries > 1 ? `<br>Across <b>${inp.tries}</b> variations tested, the chance at least one looks this good is roughly <b>${show(pAny)}</b>.` : '');
       $('check-note').textContent = mu <= eps ? '' :
         (inp.tries > 1 ? pAny : pOne) > .05
-          ? '大過 5%：呢個結果好可能只係運氣。要更多單數，或者喺未用過嘅數據再測一次。'
-          : '細過 5%：單憑運氣比較難解釋。但仲要扣真實成本、同隨機入場比較，再喺未用過嘅數據測一次，先可以信。';
+          ? 'Above 5%: easily explained by luck. Gather more trades or test on untouched out-of-sample data.'
+          : 'Below 5%: harder to explain by luck alone — still verify realistic costs, matched random entry, and a locked holdout.';
     }
 
-    $('paths-title').textContent = mode === 'sim' ? '一萬次入面抽 80 條資金曲線' : '如果你個回測結果係真，再跑一次可以點';
-    $('hist-sub').textContent = `${SIMS.toLocaleString('en-US')} 次模擬，每次 ${inp.n} 單。中位數 ${fmtR(sim.med)}。`;
+    $('paths-title').textContent = mode === 'sim' ? '80 Sample Equity Curves (Out of 10,000 Runs)' : 'If Your Edge Were Real: What Re-Runs Look Like';
+    $('hist-sub').textContent = `${SIMS.toLocaleString('en-US')} simulated runs of ${inp.n} trades each. Median outcome: ${fmtR(sim.med)}.`;
     drawPaths(); drawHist();
   }
 
